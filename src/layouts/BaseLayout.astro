@@ -9,6 +9,8 @@ const {
   title = 'CodeDMark — Software, marked good.',
   description = 'CodeDMark is a software studio in Thailand. From microcontrollers to mobile — we design, build, and test software that ships on time and holds up after. C, Qt, Flutter, and a healthy obsession with tests.',
 } = Astro.props;
+// Canonical: https origin + path, never query strings (CR-0103)
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
 <html lang="en" data-theme="light">
@@ -20,7 +22,8 @@ const {
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://codedmark.com" />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:url" content={canonical} />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
