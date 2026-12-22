@@ -1,0 +1,121 @@
+name: CI
+
+# Verification gate for codedmark.com PRs and main (COD-28):
+# Runs `astro check` (TypeScript + Astro diagnostics) and `npm run build`,
+# renders a GitHub Job Summary and sticky PR comment.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Astro Check & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: ci-${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Astro type & template check
+        run: npm run check
+
+      - name: Production build
+        run: npm run build
+
+      - name: Render verification summary
+        env:
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p .verify
+          PAGES=$(find dist -name '*.html' | wc -l | tr -d ' ')
+          DIST_SIZE=$(du -sh dist | awk '{print $1}')
+          SITEMAP="missing"
+          if [ -f dist/sitemap-index.xml ] || [ -f dist/sitemap-0.xml ]; then
+            SITEMAP="present"
+          fi
+          SHORT_SHA="${COMMIT_SHA:0:7}"
+          cat > .verify/summary.md <<EOF
+          <!-- codedmark-site-ci-report -->
+          ## codedmark-site CI Verification Report: **PASS**
+
+          Commit \`${SHORT_SHA}\` | [Workflow run](${RUN_URL})
+
+          | Check | Result |
+          |---|---|
+          | Astro check (\`npm run check\`) | **PASS** |
+          | Production build (\`npm run build\`) | **PASS** (${PAGES} HTML pages, ${DIST_SIZE}, sitemap ${SITEMAP}) |
+          EOF
+          cat .verify/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload verification summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-verify-summary
+          path: .verify/summary.md
+          retention-days: 14
+
+  pr-comment:
+    name: Post PR Summary
+    needs: check
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-verify-summary
+          path: .verify
+        continue-on-error: true
+
+      - name: Create or update sticky PR comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          CHECK_RESULT: ${{ needs.check.result }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          MARKER="<!-- codedmark-site-ci-report -->"
+          if [ ! -f .verify/summary.md ]; then
+            SHORT_SHA="${COMMIT_SHA:0:7}"
+            cat > .verify/summary.md <<EOF
+          ${MARKER}
+          ## codedmark-site CI Verification Report: **FAIL**
+
+          Commit \`${SHORT_SHA}\` | [Workflow run](${RUN_URL})
+
+          \`Astro Check & Build\` finished with status \`${CHECK_RESULT}\`. See the workflow logs above.
+          EOF
+          fi
+          COMMENT_ID=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate \
+            --jq ".[] | select(.body | contains(\"$MARKER\")) | .id" | head -n 1 || true)
+          if [ -n "$COMMENT_ID" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$COMMENT_ID" -F body=@.verify/summary.md >/dev/null
+          else
+            gh api -X POST "repos/$REPO/issues/$PR_NUMBER/comments" -F body=@.verify/summary.md >/dev/null
+          fi
