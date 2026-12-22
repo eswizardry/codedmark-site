@@ -1,5 +1,6 @@
 dist/
 .astro/
+.verify/
 node_modules/
 .env
 .env.*
