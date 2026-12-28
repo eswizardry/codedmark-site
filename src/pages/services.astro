@@ -1,0 +1,333 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const offers = [
+  {
+    num: '01',
+    id: 'app-rescue',
+    title: 'App Store & Google Play Rescue / Compliance Pack',
+    thSub: 'แพ็กเกจกู้ชีพแอปและอัปเดตมาตรฐาน App Store / Google Play',
+    price: '฿8,000 – ฿15,000',
+    timeline: '3 – 5 วันทำการ',
+    audience: 'เหมาะสำหรับ SME, สตาร์ทอัพ หรือทีมที่มีแอป Flutter / Native อยู่แล้ว แต่ติดปัญหาโดน Apple/Google ปฏิเสธ หรือโดนแจ้งเตือน deadline ด้านเทคนิคที่ทำให้อัปเดตแอปไม่ได้',
+    scope: [
+      'อัปเกรด Android targetSdk 36 (Android 16) และปรับพฤติกรรม API ตามนโยบาย Google Play',
+      'อัปเกรด Google Play Billing Library v8 ให้รองรับการซื้อในแอปและ Subscription ต่อเนื่องไม่สะดุด',
+      'แก้ไขปัญหา 16 KB memory page size (NDK / native libraries / Gradle alignment) สำหรับอุปกรณ์ Android รุ่นใหม่',
+      'วิเคราะห์เหตุผลที่โดน Reject จาก Apple App Review / Google Play Policy แก้ไขโค้ด/Metadata/Data Safety และยื่นรีวิวซ้ำจนผ่าน',
+      'ส่งมอบ Source code PR/Commit ที่ทดสอบบนเครื่องจริง, Build พร้อมขึ้น Store (.aab / .ipa), และ Compliance & Resubmission Log',
+    ],
+    tiers: [
+      { name: 'Single Compliance / 1 Store', price: '฿8,000', desc: 'แก้ประเด็นหลัก 1 รายการ หรืออัปเดต 1 Store' },
+      { name: 'Dual Store / Full Compliance', price: '฿12,000', desc: 'targetSdk 36 + Billing v8 + 16 KB page size ครบชุด' },
+      { name: 'Complex Rejection Rescue', price: '฿15,000', desc: 'แก้โค้ดเชิงลึก + ยื่นรีวิวจนผ่าน App Review / Play Policy' },
+    ],
+    isoNote: 'ส่งมอบพร้อม Change Request Log + Verification Checklist ตามมาตรฐาน ISO/IEC 29110 ทำให้ทีมเก็บเป็นหลักฐานออดิทภายในและส่งต่องานบำรุงรักษาได้ทันที',
+    depaNote: null,
+    enLine: 'Store compliance, SDK upgrades, and rejection fixes — shipped fast with a clean audit trail.',
+    ctaText: 'สอบถามแพ็กเกจ Rescue',
+    ctaHref: 'mailto:eswizardry@gmail.com?subject=App%20Store%20Rescue%20Pack%20%E2%80%94%20CodeDMark',
+  },
+  {
+    num: '02',
+    id: 'ai-rag-pilot',
+    title: 'Production AI / RAG Pilot Sprint',
+    thSub: 'สปรินต์สร้างระบบ AI / RAG ใช้งานจริงในองค์กร (พร้อมระบบวัดผลและเอกสารส่งมอบ)',
+    price: '฿45,000 – ฿95,000',
+    timeline: '3 – 4 สัปดาห์',
+    audience: 'เหมาะสำหรับบริษัท SME, ฝ่ายขาย/ซัพพอร์ต, โรงงาน หรือองค์กรที่มีเอกสารจำนวนมากและต้องการนำ AI มาใช้งานจริงแบบควบคุมความถูกต้องได้ ไม่ใช่แค่เดโมที่ตอบมั่ว',
+    scope: [
+      'Week 1: เก็บความต้องการ คัดเลือกเอกสาร/Workflow เป้าหมาย และกำหนดเกณฑ์ความแม่นยำ (Acceptance Criteria & Golden Eval Set 20–50 ข้อ)',
+      'Week 2–3: พัฒนาระบบ Indexing/Retrieval พร้อมอ้างอิงเลขหน้า/ชื่อไฟล์ทุกคำตอบ (Citations) หรือ Agent + Guardrails + Human Handoff',
+      'Week 4: รัน Automated Evaluation Report ทดสอบกับผู้ใช้งานจริง (UAT) Deploy บน Cloud ของลูกค้า (Supabase / Fly.io / Cloudflare) และอบรมทีม',
+      'ลูกค้าเป็นเจ้าของ Source code และข้อมูล 100% พร้อม Evaluation Report แสดงคะแนนความแม่นยำก่อนส่งมอบ',
+    ],
+    tiers: [
+      {
+        name: 'Track A — Internal Document RAG',
+        price: '฿45,000 – ฿65,000',
+        desc: 'ค้นหาและตอบคำถามจาก SOP, PDF, คู่มือสินค้า, นโยบาย พร้อม Citations และชุดทดสอบความแม่นยำ (Eval Set)',
+      },
+      {
+        name: 'Track B — LINE OA / Workflow AI Agent',
+        price: '฿65,000 – ฿95,000',
+        desc: 'บอท LINE OA หรือ Workflow Agent เชื่อมฐานข้อมูล/API ภายใน พร้อม Guardrails, Human Handoff และ Audit Log',
+      },
+    ],
+    isoNote: 'ส่งมอบครบชุด ISO/IEC 29110 Handover Package (Architecture Spec, Prompt/Guardrail Spec, Runbook, V&V Evaluation Report, Acceptance Record) รองรับการขยายผลและตรวจสอบความปลอดภัยข้อมูลขององค์กร',
+    depaNote: 'หากองค์กรของคุณเป็น SME ไทย สามารถตรวจสอบสิทธิ์คูปอง depa Digital Transformation (Mini Transformation Voucher) เพื่อใช้สนับสนุนค่าใช้จ่ายด้านดิจิทัลได้ (เงื่อนไขและการขึ้นทะเบียนเป็นไปตามประกาศปัจจุบันของ depa — ทีมงานยินดีช่วยเตรียมเอกสารขอบเขตงานและใบเสนอราคาให้สอดคล้องกับขั้นตอนการยื่น)',
+    enLine: 'Cited RAG or guarded workflow agents, verified with real evals and ISO 29110 handover docs.',
+    ctaText: 'คุยขอบเขต AI Pilot',
+    ctaHref: 'mailto:eswizardry@gmail.com?subject=AI%20%2F%20RAG%20Pilot%20Sprint%20%E2%80%94%20CodeDMark',
+  },
+  {
+    num: '03',
+    id: 'hardware-companion-mvp',
+    title: 'Embedded / Hardware Companion App & Cloud MVP Sprint',
+    thSub: 'สปรินต์พัฒนาระบบฮาร์ดแวร์ + แอปควบคุม + คลาวด์ ครบจบในทีมเดียว',
+    price: '฿60,000 – ฿150,000',
+    timeline: '4 – 6 สัปดาห์',
+    audience: 'เหมาะสำหรับบริษัทผลิตเครื่องจักร, สตาร์ทอัพฮาร์ดแวร์/IoT, ทีม R&D อุปกรณ์การแพทย์/ห้องแล็บ/เกษตรอัจฉริยะ ที่ต้องการทีมเดียวคุยรู้เรื่องตั้งแต่บอร์ดจนถึงหน้าจอมือถือและคลาวด์',
+    scope: [
+      'ออกแบบและตกลงโปรโตคอลการสื่อสาร (BLE GATT / Wi-Fi / UART / MQTT) เป็นลายลักษณ์อักษรก่อนเริ่มเขียนโค้ด',
+      'พัฒนาและทดสอบ Firmware (C / STM32 / RTOS) หรือหน้าจอ Qt/C++ บน Embedded Linux (กรณีเลือก Layer 2)',
+      'พัฒนาแอปมือถือ Flutter โค้ดเดียวได้ทั้ง iOS และ Android พร้อมโหมดใช้งานออฟไลน์',
+      'วางระบบหลังบ้านบน Supabase / Fly.io พร้อม API, Authentication และระบบเก็บ Telemetry พื้นฐาน',
+      'ทดสอบบนฮาร์ดแวร์จริงร่วมกับทีมลูกค้า (Hardware-in-the-loop / Field Smoke Test) และส่งมอบ Source code ครบทุกชั้นบน Git ของลูกค้า',
+    ],
+    tiers: [
+      {
+        name: 'Layer 1 — Companion App + BLE/Wi-Fi Protocol',
+        price: '฿60,000 – ฿90,000',
+        desc: 'แอป Flutter (iOS + Android) เชื่อมต่ออุปกรณ์ผ่าน BLE/Wi-Fi/MQTT พร้อมหน้าจอตั้งค่าและดูข้อมูลแบบ Real-time',
+      },
+      {
+        name: 'Layer 2 — Full Stack Hardware-to-Cloud MVP',
+        price: '฿95,000 – ฿150,000',
+        desc: 'Firmware (STM32/RTOS) หรือ Embedded Linux / Qt HMI + แอป Flutter + ระบบหลังบ้าน Supabase / Fly.io',
+      },
+    ],
+    isoNote: 'ลดความเสี่ยงตรงรอยต่อระหว่างทีมบอร์ดกับทีมแอปด้วย Protocol Spec + 3-Way Traceability + Test Evidence ตามมาตรฐาน ISO/IEC 29110 พร้อมประสบการณ์ R&D อุปกรณ์อุตสาหกรรมกว่า 20 ปี',
+    depaNote: null,
+    enLine: 'From silicon to screen: hardware, Flutter companion app, and cloud backend in one sprint.',
+    ctaText: 'เริ่มโปรเจกต์ Hardware + App',
+    ctaHref: 'mailto:eswizardry@gmail.com?subject=Hardware%20Companion%20MVP%20%E2%80%94%20CodeDMark',
+  },
+];
+
+const processSteps = [
+  {
+    n: '— 01',
+    title: 'Scope',
+    desc: 'คุยปัญหาจริง ข้อจำกัด และสรุปนิยามคำว่า "เสร็จ" เป็นลายลักษณ์อักษรก่อนเริ่มเขียนโค้ดแม้แต่บรรทัดเดียว',
+  },
+  {
+    n: '— 02',
+    title: 'Build',
+    desc: 'ทำงานเป็นรอบสั้น ๆ ส่งงานที่รันได้จริงให้ดูทุกสัปดาห์ โปร่งใสทุกขั้นตอน ไม่มีกล่องดำ',
+  },
+  {
+    n: '— 03',
+    title: 'Test',
+    desc: 'ทดสอบด้วย Automated Test, Evaluation Set และบนฮาร์ดแวร์หรือเครื่องจริงก่อนส่งมอบ',
+  },
+  {
+    n: '— 04',
+    title: 'Ship',
+    desc: 'ส่งมอบ Source Code, Build และเอกสารมาตรฐาน ISO/IEC 29110 พร้อมออกใบเสร็จรับเงิน/ใบแจ้งหนี้ในนามบริษัทได้',
+  },
+];
+---
+<BaseLayout
+  title="บริการพัฒนาซอฟต์แวร์ B2B (Fixed-Scope Services) — CodeDMark"
+  description="แพ็กเกจพัฒนาซอฟต์แวร์แบบกำหนดขอบเขตและราคาชัดเจนจากบริษัท โคดดีมาก จำกัด (ISO/IEC 29110): App Store & Play Rescue, Production AI / RAG Pilot Sprint และ Hardware Companion App & Cloud MVP — ออกใบเสร็จรับเงิน/ใบแจ้งหนี้ในนามบริษัทได้"
+>
+  <Nav />
+  <span id="top"></span>
+
+  <section class="svc-hero">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div class="inner reveal">
+        <span class="eyebrow">บริการพัฒนาซอฟต์แวร์แบบกำหนดขอบเขตชัดเจน · FIXED-SCOPE B2B SERVICES</span>
+        <h1>ขอบเขตชัด ราคาชัด <span class="g">ทดสอบแล้ว</span> ส่งมอบพร้อมเอกสาร</h1>
+        <p class="en-sub">Plain scope. Fixed bands. Tested and documented.</p>
+        <p class="lead">
+          <strong>CodeDMark (บริษัท โคดดีมาก จำกัด)</strong> คือสตูดิโอวิศวกรรมซอฟต์แวร์ที่ทำงานตามมาตรฐาน
+          <strong>ISO/IEC 29110</strong> เราไม่ขายคำโฆษณา — ทุกโปรเจกต์เริ่มจากขอบเขตเป็นลายลักษณ์อักษร
+          ส่งงานให้ดูทุกสัปดาห์ และส่งมอบพร้อมโค้ดที่ทดสอบแล้ว คู่มือ และเอกสารส่งต่องานที่วิศวกรคนถัดไปอ่านรู้เรื่องทันที
+        </p>
+        <div class="billing-note">ออกใบเสร็จรับเงิน/ใบแจ้งหนี้ในนามบริษัทได้</div>
+        <div class="cta">
+          <a href="#packages" class="btn btn-primary">ดูแพ็กเกจและช่วงราคา <span class="arr">→</span></a>
+          <a href="#contact" class="btn btn-ghost">ติดต่อคุยขอบเขตงาน</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <span class="lbl">Verified Proof</span>
+      <span class="chip">6 แอปของบริษัทเองใช้งานจริงบน App Store &amp; Google Play</span>
+      <span class="chip">ประสบการณ์ Embedded &amp; Product R&amp;D กว่า 20 ปี</span>
+      <span class="chip">มาตรฐานกระบวนการทำงาน ISO/IEC 29110 (Basic Profile)</span>
+    </div>
+  </div>
+
+  <section class="blk" id="packages">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Fixed-Scope Packages</span>
+          <h2>เลือกแพ็กเกจที่ตรงกับงานของคุณ</h2>
+        </div>
+        <p class="sub">Pick a fixed-scope sprint with transparent pricing bands, or email us for a custom engineering scope.</p>
+      </div>
+
+      <div class="offer-list">
+        {offers.map((offer) => (
+          <article class="offer-card reveal" id={offer.id}>
+            <div class="offer-head">
+              <div>
+                <span class="offer-num">Package {offer.num}</span>
+                <h3>{offer.title}</h3>
+                <p class="offer-th-sub">{offer.thSub}</p>
+              </div>
+              <div class="offer-pricing">
+                <div class="offer-price">{offer.price}</div>
+                <div class="offer-timeline">ระยะเวลา {offer.timeline}</div>
+              </div>
+            </div>
+
+            <div class="offer-body">
+              <div class="offer-col">
+                <h4>ขอบเขตงานและสิ่งที่ส่งมอบ (Scope &amp; Deliverables)</h4>
+                <ul class="offer-points">
+                  {offer.scope.map((item) => (
+                    <li><span>{item}</span></li>
+                  ))}
+                </ul>
+                {offer.depaNote && (
+                  <div class="offer-depa">
+                    <strong>สิทธิ์สนับสนุนภาครัฐ (depa):</strong> {offer.depaNote}
+                  </div>
+                )}
+              </div>
+
+              <div class="offer-col">
+                <h4>ช่วงราคาแยกตามขอบเขต (Pricing Tiers)</h4>
+                <div class="offer-tiers">
+                  {offer.tiers.map((tier) => (
+                    <div class="offer-tier">
+                      <div class="offer-tier-top">
+                        <span class="offer-tier-name">{tier.name}</span>
+                        <span class="offer-tier-price">{tier.price}</span>
+                      </div>
+                      <p>{tier.desc}</p>
+                    </div>
+                  ))}
+                </div>
+                <div class="offer-iso">
+                  <strong>ISO/IEC 29110 Advantage:</strong> {offer.isoNote}
+                </div>
+              </div>
+            </div>
+
+            <div class="offer-foot">
+              <p class="offer-en-note">{offer.enLine}</p>
+              <a href={offer.ctaHref} class="btn btn-primary">
+                {offer.ctaText} <span class="arr">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="compare-wrap reveal">
+        <table class="compare-table" aria-label="เปรียบเทียบแพ็กเกจบริการ B2B">
+          <thead>
+            <tr>
+              <th>แพ็กเกจ (Offer)</th>
+              <th>ราคา (THB)</th>
+              <th>ระยะเวลา</th>
+              <th>จุดเด่นหลัก (Key Outcome)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#app-rescue">1. App Store &amp; Play Rescue</a></td>
+              <td class="mono-cell">฿8,000 – ฿15,000</td>
+              <td>3 – 5 วันทำการ</td>
+              <td>ผ่าน targetSdk 36, Billing v8, 16 KB page size และแก้ Reject จนผ่าน</td>
+            </tr>
+            <tr>
+              <td><a href="#ai-rag-pilot">2. Production AI / RAG Pilot</a></td>
+              <td class="mono-cell">฿45,000 – ฿95,000</td>
+              <td>3 – 4 สัปดาห์</td>
+              <td>RAG มีอ้างอิง + Eval Report หรือ LINE Agent + Guardrails (สอบถามสิทธิ์ depa ได้)</td>
+            </tr>
+            <tr>
+              <td><a href="#hardware-companion-mvp">3. Hardware Companion &amp; Cloud MVP</a></td>
+              <td class="mono-cell">฿60,000 – ฿150,000</td>
+              <td>4 – 6 สัปดาห์</td>
+              <td>บอร์ด/Qt + แอป Flutter + Supabase/Fly.io ครบจบในทีมเดียว</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="how-we-work" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">How We Work · ISO/IEC 29110</span>
+          <h2>วิธีทำงานของเรา — Plain. Precise. Proven.</h2>
+        </div>
+        <p class="sub">มาตรฐาน ISO/IEC 29110 (Basic Profile) ทุกโปรเจกต์มีแผน ขอบเขต รายงานทดสอบ และเอกสารส่งมอบที่อ่านต่อได้จริง</p>
+      </div>
+      <div class="proc reveal">
+        {processSteps.map((s) => (
+          <div class="step">
+            <div class="n">{s.n}</div>
+            <h4>{s.title}</h4>
+            <p>{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div class="grid-bg"></div>
+        <div class="inner">
+          <span class="eyebrow">Start a Project</span>
+          <h2>มีงานที่ต้องส่งมอบ<span class="g">ให้เสร็จจริงไหม?</span></h2>
+          <p>
+            Have something to ship? Tell us your constraints — we'll reply within 1 business day with a plain scope,
+            timeline, and price band. ออกใบเสร็จรับเงิน/ใบแจ้งหนี้ในนามบริษัทได้
+          </p>
+          <div class="cta">
+            <a
+              href="mailto:eswizardry@gmail.com?subject=B2B%20Service%20Enquiry%20%E2%80%94%20CodeDMark"
+              class="btn btn-primary"
+            >
+              อีเมลหาเรา (eswizardry@gmail.com) <span class="arr">→</span>
+            </a>
+            <a
+              href="https://fastwork.com/user/codedmark"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-ghost"
+            >
+              Fastwork (codedmark) ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -6% 0px' }
+  );
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
